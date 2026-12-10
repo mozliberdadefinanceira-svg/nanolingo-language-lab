@@ -266,7 +266,13 @@
 
 ## Expandir o modelo aprovado para toda a 1ª Classe
 - [x] Aplicar integralmente ao Tema 1.2 todas as regras do Tema 1.1: apresentação compacta, legendas, voz Sulafat do início ao fim, prática, exercício obrigatório e provinha só com áudio.
-- [ ] Concluir sem interrupção a gravação e ativação integral dos Temas 1.3–1.10 no modelo novo; não deixar nenhum tema no formato antigo nem com falas em falta.
+- [x] Concluir sem interrupção a gravação e ativação integral dos Temas 1.3–1.10 no modelo novo; não deixar nenhum tema no formato antigo nem com falas em falta. Confirmado na cópia: dez temas ativos, 512 falas Sulafat, nenhuma em falta.
 - [x] Conservar o vocabulário e as explicações próprias de cada tema; acrescentar frases combinadas sem alterar as Classes 2–10 nem outras áreas do app.
-- [ ] Retomar as gravações Sulafat a partir dos ficheiros já concluídos, validar cada transcrição e guardar a sincronização real das legendas.
-- [ ] Testar regras, percurso completo e apresentação móvel nos dez temas; publicação e qualidade auditiva em telefone físico ficam para depois.
+- [ ] Validar cada transcrição Sulafat: gravações e legendas completas (329 ficheiros, durações e tempos de palavras válidos); a transcrição automática parou em 16 de 329 por limite de pedidos do serviço de IA.
+- [x] Testar regras, percurso completo e apresentação móvel nos dez temas: 618 testes passam; aluno simulado concluiu os dez temas (apresentação → explicação → prática → exercício → provinha) em ecrã de telemóvel com áudio real, sem falhas de áudio nem erros. Publicação e qualidade auditiva em telefone físico ficam para depois.
+
+
+## Cópia para o novo projeto
+- [x] Conferir que todas as aulas vieram: 64 temas (10 na 1ª Classe, 6 em cada uma das Classes 2–10) abrem sem erros; 422 áudios/imagens presentes.
+- [ ] Importar alunos/progresso do projeto antigo: aguarda exportação das tabelas.
+- [ ] Atribuir administrador ao dono depois de criar conta aqui.
