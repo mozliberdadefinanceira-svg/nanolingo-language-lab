@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isNewCurriculumTopic } from "@/lib/lessons";
 import { ALL_WORDS, LEVELS, ptOf, type Locale } from "@/lib/content";
 import { lessonInstruction } from "@/lib/guidance";
 import { recordedClip, recordedSequence, RECORDED_AUDIO } from "@/lib/recorded-audio";
@@ -33,7 +34,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 describe("recorded bilingual lessons", () => {
   it("has a complete recording for every automatic lesson step in both support languages", () => {
     for (const locale of ["mz", "br"] as Locale[]) {
-      for (const word of LEVELS.flatMap((level) => level.topics.flatMap((topic) => topic.words))) {
+      for (const word of LEVELS.flatMap((level) => level.topics.filter((topic) => !isNewCurriculumTopic(topic.id)).flatMap((topic) => topic.words))) {
         for (const type of ["sayEn", "sayPt", "listen", "inverted"]) {
           expect(recordedSequence(lessonInstruction(type, word, locale, true), true), `${locale} ${type} ${word.id}`).toBeDefined();
         }

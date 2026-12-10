@@ -15,7 +15,7 @@ import { PlanLock } from "@/components/PlanLock";
 import { useLessonAccess } from "@/lib/lesson-access-query";
 import { grantedLesson } from "@/lib/student-controls";
 import { ClassOneLesson } from "@/components/ClassOneLesson";
-import { isClassOneTopic } from "@/lib/class-one-lessons";
+import { isGuidedTopic } from "@/lib/class-one-lessons";
 
 const topicById = (id: string) =>
   LEVELS.flatMap((level) => level.topics).find((topic) => topic.id === id);
@@ -153,7 +153,7 @@ function Lesson() {
             </p>
           )}
           <p className="text-muted-foreground">
-            {isClassOneTopic(id)
+            {isGuidedTopic(id)
               ? "Passaste a provinha: o próximo tema está aberto. Noutro dia terás uma revisão rápida."
               : "O próximo tema já está aberto para ti."}
           </p>
@@ -188,11 +188,11 @@ function Lesson() {
             Continuar a trilha
           </button>
         </Celebrate>
-      ) : isClassOneTopic(id) ? (
+      ) : isGuidedTopic(id) ? (
         <ClassOneLesson
           topic={topic}
           locale={p.locale}
-          returning={p.topicsDone.some(isClassOneTopic)}
+          returning={p.topicsDone.some(isGuidedTopic)}
           onFinish={finish}
         />
       ) : (

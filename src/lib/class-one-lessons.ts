@@ -2,6 +2,8 @@ import { enAnswers, LEVELS, ptAnswers, ptOf, type Locale, type Topic, type Word 
 import { matchKind, normalize, speechLang, type SpokenPart } from "./speech";
 import { CLASS_ONE_COACHING, classOneRepeatSeconds } from "./class-one-coaching";
 import { GREETINGS_COMBOS, GREETINGS_CONVERSATION_START, GREETINGS_INTRO, GREETINGS_OPENING_BACK, GREETINGS_OPENING_FIRST, GREETINGS_PRONUNCIATION, GREETINGS_REPEAT, GREETINGS_TEACHING, isGreetingsTopic } from "./greetings-lesson";
+import { isNewCurriculumTopic, newLesson } from "./lessons";
+import type { GreetingCombo } from "./greetings-lesson";
 import { CLASS_ONE_COMBOS, CLASS_ONE_HARD_WORDS, CLASS_ONE_OPENING_BACK, CLASS_ONE_OPENING_FIRST, hasCompleteClassOneSulafat } from "./class-one-experience";
 
 export type Scene = { icons: string[]; near?: boolean };
@@ -758,8 +760,60 @@ export const CLASS_ONE_GENERIC = {
     "Revisão rápida, sem ajuda. São poucas perguntas para veres o que ainda lembras. Nas imagens, responde em inglês. Quando ouvires inglês, diz o significado em português.",
 } as const;
 
-const topic = (topicId: string) => LEVELS[0]?.topics.find((item) => item.id === topicId);
+const topic = (topicId: string) => LEVELS.flatMap((level) => level.topics).find((item) => item.id === topicId);
 export const isClassOneTopic = (topicId: string) => /^1\.(?:[1-9]|10)$/.test(topicId);
+/** Class 1 and every curriculum v6 lesson (Classes 2–12) use the same guided classroom. */
+export const isGuidedTopic = (topicId: string) => isClassOneTopic(topicId) || isNewCurriculumTopic(topicId);
+/** The approved classroom flow: Sulafat-ready Class 1 themes and all curriculum v6 lessons. */
+export const usesApprovedFlow = (topicId: string) => hasCompleteClassOneSulafat(topicId) || isNewCurriculumTopic(topicId);
+export const guidedClassNumber = (topicId: string) => Number(topicId.split(".")[0]) || 1;
+
+const newDefinitions = new Map<string, TopicTeaching>();
+function definitionOf(topicId: string): TopicTeaching | undefined {
+  const own = DEFINITIONS[topicId];
+  if (own) return own;
+  const cached = newDefinitions.get(topicId);
+  if (cached) return cached;
+  const found = newLesson(topicId);
+  const current = topic(topicId);
+  if (!found || !current) return undefined;
+  const words: Record<string, WordTeaching> = {};
+  found.spec.items.forEach((item, index) => {
+    const id = current.words[index]?.id;
+    if (id) words[id] = d(item.use, item.ex?.[0] ?? item.en, item.ex?.[1] ?? item.pt, "", scene(...item.icons));
+  });
+  const built: TopicTeaching = {
+    intro: found.spec.intro,
+    words,
+    conversation: found.spec.talk.map(([en, pt]) => line(en, pt, "")),
+    quiz: [],
+  };
+  newDefinitions.set(topicId, built);
+  return built;
+}
+
+/** Everyday combinations of a theme: Class 1 curated lists, or the lesson spec for Classes 2–12. */
+export function guidedCombos(topicId: string): GreetingCombo[] {
+  if (isGreetingsTopic(topicId)) return GREETINGS_COMBOS;
+  const own = CLASS_ONE_COMBOS[topicId];
+  if (own) return own;
+  const found = newLesson(topicId);
+  const current = topic(topicId);
+  if (!found || !current) return [];
+  return found.spec.combos.map(([en, pt, direction, acceptedPt, acceptedEn], index) => {
+    const lower = en.toLowerCase();
+    const source = current.words.find((word) => lower.includes(word.en.toLowerCase())) ?? current.words[index % current.words.length];
+    return {
+      id: `combo-${topicId}-${index}`,
+      sourceId: source?.id ?? topicId,
+      en,
+      pt,
+      direction,
+      acceptedPt: acceptedPt ?? [pt],
+      acceptedEn: acceptedEn ?? [en],
+    };
+  });
+}
 
 export function classOneOpeningParts(
   topicId: string,
@@ -767,11 +821,11 @@ export function classOneOpeningParts(
   returning: boolean,
 ): SpokenPart[] {
   const current = topic(topicId);
-  const definition = DEFINITIONS[topicId];
+  const definition = definitionOf(topicId);
   if (!current || !definition) return [];
   const lang = speechLang("pt", locale);
   return [
-    { text: !hasCompleteClassOneSulafat(topicId)
+    { text: !usesApprovedFlow(topicId)
       ? returning ? CLASS_ONE_GENERIC.openingBack : CLASS_ONE_GENERIC.openingFirst
       : isGreetingsTopic(topicId)
         ? returning ? GREETINGS_OPENING_BACK : GREETINGS_OPENING_FIRST
@@ -789,11 +843,11 @@ export function classOneTeacherBlock(
   locale: Locale,
   recovery = false,
 ): TeacherBlock {
-  const definition = DEFINITIONS[topicId]?.words[word.id];
+  const definition = definitionOf(topicId)?.words[word.id];
   if (!definition) throw new Error(`Missing teacher script for ${word.id}`);
   const lang = speechLang("pt", locale);
   const pt = ptOf(word, locale);
-  if (!hasCompleteClassOneSulafat(topicId)) return {
+  if (!usesApprovedFlow(topicId)) return {
     id: `${recovery ? "recovery" : "teach"}-${word.id}`,
     sourceId: word.id,
     title: recovery ? `Vamos entender ${word.en} de outra forma` : word.en,
@@ -813,6 +867,10 @@ export function classOneTeacherBlock(
     pt: "Vamos ouvir a próxima expressão...",
     after: `${word.en} significa ${pt}. ${definition.usage}`,
   };
+  // Classes 2–12 also hear the lesson example, so each structure is seen inside a real sentence.
+  const example: SpokenPart[] = isNewCurriculumTopic(topicId) && definition.exampleEn !== word.en
+    ? [{ text: "Por exemplo...", lang }, { text: definition.exampleEn, lang: "en-US", translation: definition.examplePt }, { text: definition.examplePt, lang }]
+    : [];
   return {
     id: `${recovery ? "recovery" : "teach"}-${word.id}`,
     sourceId: word.id,
@@ -823,6 +881,7 @@ export function classOneTeacherBlock(
       ...(short.pt ? [{ text: short.pt, lang }] : []),
       { text: word.en, lang: "en-US", translation: pt },
       ...(short.after ? [{ text: short.after, lang }] : []),
+      ...example,
     ],
   };
 }
@@ -831,7 +890,7 @@ export function classOneTeacherBlock(
 export function classOneShortTeaching(topicId: string, wordId: string, locale: Locale): string | undefined {
   const current = topic(topicId);
   const word = current?.words.find((item) => item.id === wordId);
-  const definition = DEFINITIONS[topicId]?.words[wordId];
+  const definition = definitionOf(topicId)?.words[wordId];
   if (!word || !definition) return undefined;
   return isGreetingsTopic(topicId)
     ? GREETINGS_TEACHING[wordId]?.after
@@ -859,9 +918,9 @@ export function classOneArticleBlock(locale: Locale): TeacherBlock {
 
 export function classOneConversationBlock(topicId: string, locale: Locale): TeacherBlock {
   const current = topic(topicId);
-  const definition = DEFINITIONS[topicId];
+  const definition = definitionOf(topicId);
   const lang = speechLang("pt", locale);
-  const sulafat = hasCompleteClassOneSulafat(topicId);
+  const sulafat = usesApprovedFlow(topicId);
   const parts: SpokenPart[] = [{
     text: sulafat ? GREETINGS_CONVERSATION_START : "Agora vamos ver tudo numa pequena conversa. Ouve cada fala e entende por que foi usada.",
     lang,
@@ -897,7 +956,9 @@ export function classOneBlocks(
     : current.words;
   const blocks = selected.flatMap((word) => [
     classOneTeacherBlock(topicId, word, locale, !!wordIds),
-    ...(hasCompleteClassOneSulafat(topicId)
+    ...(isNewCurriculumTopic(topicId)
+      ? guidedPronunciation(topicId, word, locale)
+      : hasCompleteClassOneSulafat(topicId)
       ? classOnePronunciation(word.id, word.en, ptOf(word, locale), locale)
       : classOneCoachingBlocks(word.id, word.en, ptOf(word, locale), locale)),
   ]);
@@ -909,8 +970,49 @@ export function classOneBlocks(
         : classOneCoachingBlocks("article-a", "A phone", "Um telefone", locale)),
     );
   }
-  if (!wordIds) blocks.push(classOneConversationBlock(topicId, locale));
+  if (!wordIds) {
+    const passage = passageBlock(topicId, locale);
+    if (passage) blocks.push(passage);
+    blocks.push(classOneConversationBlock(topicId, locale));
+  }
   return blocks;
+}
+
+/** Classes 2–12: American pronunciation and spoken repetition for the items marked as difficult. */
+function guidedPronunciation(topicId: string, word: Word, locale: Locale): TeacherBlock[] {
+  const current = topic(topicId);
+  const index = current?.words.findIndex((item) => item.id === word.id) ?? -1;
+  const item = newLesson(topicId)?.spec.items[index];
+  if (!item?.say) return [];
+  const [note, reading] = item.say;
+  const lang = speechLang("pt", locale);
+  const translation = ptOf(word, locale);
+  return [{
+    id: `pronounce-${word.id}`, sourceId: word.id, title: word.en,
+    scene: scene(...item.icons), example: { en: word.en, pt: translation },
+    parts: [{ text: note, lang }, { text: word.en, lang: "en-US", translation }, { text: GREETINGS_REPEAT, lang }],
+    repeat: { expression: word.en, translation, reading, seconds: classOneRepeatSeconds(word.en) },
+  }];
+}
+
+/** Palavras de passagem: heard with their meaning, never assessed (curriculum v6 method). */
+export function passageWords(topicId: string): [string, string][] {
+  return newLesson(topicId)?.spec.passage ?? [];
+}
+function passageBlock(topicId: string, locale: Locale): TeacherBlock | undefined {
+  const words = passageWords(topicId);
+  if (!words.length) return undefined;
+  const lang = speechLang("pt", locale);
+  return {
+    id: `passage-${topicId}`,
+    sourceId: topic(topicId)?.words[0]?.id ?? topicId,
+    title: "Palavras de passagem",
+    scene: scene("📝", "👂"),
+    parts: [
+      { text: "Nos exemplos apareceram algumas palavras extra. Não contam para a provinha; vão voltar noutras aulas.", lang },
+      ...words.flatMap(([en, pt]): SpokenPart[] => [{ text: en, lang: "en-US", translation: pt }, { text: pt, lang }]),
+    ],
+  };
 }
 
 /** Class 1: no memory tricks; pronunciation practice only for expressions that challenge beginners. */
@@ -968,7 +1070,7 @@ function classOneAudioQuiz(current: Topic, locale: Locale): QuizQuestion[] {
       accepted: direction === "en-pt" ? ptAnswers(word) : enAnswers(word),
     };
   });
-  const combos = (isGreetingsTopic(current.id) ? GREETINGS_COMBOS : CLASS_ONE_COMBOS[current.id] ?? []).map((combo): QuizQuestion => ({
+  const combos = guidedCombos(current.id).map((combo): QuizQuestion => ({
     id: combo.id,
     sourceId: combo.sourceId,
     kind: "translate",
@@ -985,7 +1087,7 @@ function classOneAudioQuiz(current: Topic, locale: Locale): QuizQuestion[] {
 export function classOneQuiz(topicId: string, locale: Locale): QuizQuestion[] {
   const current = topic(topicId);
   if (!current) return [];
-  if (hasCompleteClassOneSulafat(topicId)) return classOneAudioQuiz(current, locale);
+  if (usesApprovedFlow(topicId)) return classOneAudioQuiz(current, locale);
   const base = (DEFINITIONS[topicId]?.quiz ?? []).map((question) => {
     if (question.kind !== "meaning") return { ...question };
     const word = current.words.find((item) => item.id === question.sourceId);
@@ -1018,7 +1120,7 @@ export const classOneQuizPassed = (correct: number, total: number) =>
 
 /** Topic of a Class 1 word, so a carried miss can reuse its original scene and explanation. */
 export const classOneWordTopic = (wordId: string) =>
-  (LEVELS[0]?.topics ?? []).find((item) => item.words.some((word) => word.id === wordId));
+  LEVELS.flatMap((level) => level.topics).filter((item) => isGuidedTopic(item.id)).find((item) => item.words.some((word) => word.id === wordId));
 
 /** One unaided audio question per earlier miss, reusing the original theme's own expression. */
 export function classOneCarryQuestions(wordIds: string[], locale: Locale): QuizQuestion[] {
@@ -1078,7 +1180,7 @@ export function classOneRecoveryWords(topicId: string, questionIds: string[]): s
 export function classOneReviewQuestions(wordIds: string[], locale: Locale): QuizQuestion[] {
   const output: QuizQuestion[] = [];
   for (const wordId of wordIds) {
-    for (const current of LEVELS[0]?.topics ?? []) {
+    for (const current of LEVELS.flatMap((level) => level.topics).filter((item) => isGuidedTopic(item.id))) {
       const question = classOneQuiz(current.id, locale).find((item) => item.sourceId === wordId);
       if (question) output.push({ ...question, id: `${current.id}-${question.id}` });
       else {

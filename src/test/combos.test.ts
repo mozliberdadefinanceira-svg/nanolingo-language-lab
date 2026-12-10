@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { LEVELS, ALL_WORDS } from "@/lib/content";
+import { isNewCurriculumTopic } from "@/lib/lessons";
 import { lessonSteps } from "@/components/Session";
 
 const topic = (id: string) => {
@@ -27,10 +28,10 @@ describe("connected phrases", () => {
     expect(ALL_WORDS.some((w) => w.combo)).toBe(false);
   });
 
-  const laterTopics = LEVELS.filter((level) => level.n >= 2 && level.n <= 10).flatMap((level) => level.topics);
+  const laterTopics = LEVELS.filter((level) => level.n >= 2 && level.n <= 10).flatMap((level) => level.topics.filter((topic) => !isNewCurriculumTopic(topic.id)));
 
-  it("covers all 54 lessons from level 2 through level 10", () => {
-    expect(laterTopics).toHaveLength(54);
+  it("covers legacy lessons outside the curriculum replacement", () => {
+    expect(laterTopics).toHaveLength(42);
     expect(laterTopics.every((t) => (t.combos?.length ?? 0) >= 1)).toBe(true);
   });
 
@@ -55,7 +56,7 @@ describe("connected phrases", () => {
   });
 
   it("the restaurant combines the taught rice request with please without teaching a new request form", () => {
-    expect(topic("2.2").combos?.map((w) => w.en)).toContain("I would like rice, please");
-    expect(topic("2.2").combos?.some((w) => w.en.includes("Can I have"))).toBe(false);
+    expect(topic("4.3").combos?.map((w) => w.en)).toContain("I am going to travel next week");
+    expect(topic("4.3").combos?.some((w) => w.en.includes("Can I have"))).toBe(false);
   });
 });

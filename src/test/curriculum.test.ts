@@ -1,16 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { ALL_WORDS, LEVELS, levelWords, topicLabel } from "@/lib/content";
 import { DEFAULT, levelUnlocked } from "@/lib/progress";
+import { NEW_LEVELS } from "@/lib/lessons";
 
 describe("complete learning path", () => {
-  it("has real content in every one of the 60 lessons", () => {
+  it("has real content in every enabled lesson", () => {
     expect(LEVELS).toHaveLength(10);
-    expect(LEVELS.flatMap((level) => level.topics)).toHaveLength(64);
+    expect(LEVELS.flatMap((level) => level.topics)).toHaveLength(64 - NEW_LEVELS.length * 6 + NEW_LEVELS.reduce((sum, level) => sum + level.topics.length, 0));
     for (const level of LEVELS) {
       expect(level.goal.length).toBeGreaterThan(20);
-      expect(level.topics).toHaveLength(level.n === 1 ? 10 : 6);
+      expect(level.topics).toHaveLength(NEW_LEVELS.find((item) => item.n === level.n)?.topics.length ?? (level.n === 1 ? 10 : 6));
       for (const topic of level.topics) {
-        if (level.n === 1) expect(topic.words.length).toBeGreaterThanOrEqual(2); else expect(topic.words).toHaveLength(6);
+        if (level.n === 1) expect(topic.words.length).toBeGreaterThanOrEqual(2); else if (NEW_LEVELS.some((item) => item.n === level.n)) expect(topic.words.length).toBeGreaterThan(0); else expect(topic.words).toHaveLength(6);
         for (const word of topic.words) {
           expect(word.en.trim().length).toBeGreaterThan(0);
           expect(word.pt.trim().length).toBeGreaterThan(0);
@@ -27,7 +28,7 @@ describe("complete learning path", () => {
   });
 
   it("progresses from survival English to reduced speech in films", () => {
-    expect(levelWords(2).some((word) => word.en === "Call an ambulance")).toBe(true);
+    expect(levelWords(2).some((word) => word.en === "House")).toBe(true);
     expect(levelWords(9).some((word) => word.en === "I am gonna leave")).toBe(true);
     expect(levelWords(10).some((word) => word.en === "Now I can follow the conversation")).toBe(true);
   });

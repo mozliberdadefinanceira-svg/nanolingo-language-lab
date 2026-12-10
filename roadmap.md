@@ -1,3 +1,13 @@
+## Currículo v6 — Classes 2 a 12 (em curso; sem publicar)
+- [x] Ler currículo enviado; manter a 1ª Classe intacta e reutilizar o seu formato.
+- [x] Classes 2 e 3: conteúdo e percurso guiado integrados; aulas 2.1 e 3.1 percorridas até à conclusão com voz simulada.
+- [x] Não gerar novas gravações Sulafat por decisão do dono; usar voz do aparelho por agora.
+- [ ] Rever e ativar os textos preparados das Classes 4–7 (ainda não integrados na lista).
+- [ ] Escrever e integrar Classes 8–12; retirar aulas antigas só após verificar as substitutas.
+- [ ] Completar palavras de passagem tocáveis, banco com encontros, leitura, escrita, conversa livre e exame B1.
+- [ ] Rever migração do progresso de aulas antigas e testar todas as novas aulas, incluindo voz real no telefone.
+- [ ] Concluir testes gerais e validação pedagógica. Continuação aguarda créditos disponíveis: saldo esgotou durante esta etapa.
+
 # NanoLingo — expansão da trilha
 
 ## Exercícios, exame e defesa oral — somente Classe 1 (sem publicar)

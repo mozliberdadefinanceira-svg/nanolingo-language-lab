@@ -25,7 +25,9 @@ import {
   classOneQuiz,
   classOneQuizPassed,
   classOneShortTeaching,
+  guidedClassNumber,
   isClassOneTopic,
+  usesApprovedFlow,
   type TeacherBlock,
 } from "@/lib/class-one-lessons";
 import { ptOf, type Locale, type Topic, type Word } from "@/lib/content";
@@ -55,9 +57,10 @@ export function ClassOneLesson({
   returning: boolean;
   onFinish: (result: ClassOneLessonResult) => void;
 }) {
-  // Every Class 1 theme uses the approved single-voice classroom; other classes never enter this component.
-  const enhanced = isClassOneTopic(topic.id) && hasCompleteClassOneSulafat(topic.id);
-  setVoiceScope(enhanced ? "greetings" : null);
+  // Class 1 and the curriculum v6 classes share the approved classroom; only recorded Class 1 themes use the strict Sulafat pack.
+  const enhanced = usesApprovedFlow(topic.id);
+  const sulafat = isClassOneTopic(topic.id) && hasCompleteClassOneSulafat(topic.id);
+  setVoiceScope(sulafat ? "greetings" : null);
   useEffect(() => () => setVoiceScope(null), []);
   const [started, setStarted] = useState(false);
   const [phase, setPhase] = useState<Phase>("opening");
@@ -371,7 +374,7 @@ export function ClassOneLesson({
           <ClassOneStudio
             topicId={topic.id}
             title={topic.title}
-            eyebrow={`1ª CLASSE / TEMA ${topic.id.split(".")[1]} · APRESENTAÇÃO`}
+            eyebrow={`${guidedClassNumber(topic.id)}ª CLASSE / TEMA ${topic.id.split(".")[1]} · APRESENTAÇÃO`}
             scene={blocks[0]?.scene ?? { icons: [topic.emoji] }}
             parts={openingParts}
             elapsed={narration.elapsed}

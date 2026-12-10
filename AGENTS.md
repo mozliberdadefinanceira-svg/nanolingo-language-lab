@@ -78,3 +78,6 @@ use the editor.
 
 - Class 1 certification uses separate activity/content and completion-rule modules; legacy assessment/exam components preserve other classes, because the new journey is explicitly scoped.
 - Defense sessions use the shared Live relay/hook and server-claimed one-use tickets; private attempt writes and retry/closure checks stay on the server to prevent paid replays or forged AI scores.
+
+- Curriculum v6 authoring lives in `src/lib/lessons`; only `NEW_CLASSES` entries replace legacy classes, so unreviewed drafts cannot silently change the learner path.
+- Guided curriculum lessons reuse ClassOneLesson and shared quiz helpers; strict Sulafat scope remains limited to recorded Class 1 themes, so new lessons can use device speech without changing Class 1.

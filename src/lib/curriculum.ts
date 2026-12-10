@@ -1,4 +1,5 @@
 import type { Level, Topic, Word } from "./content";
+import { NEW_LEVELS } from "./lessons";
 
 const w = (id: string, en: string, pt: string, br?: string, alt?: string[], note?: string): Word => ({ id, en, pt, br, alt, note });
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -249,7 +250,7 @@ export const COMBOS: Record<string, Word[]> = {
 };
 
 /** A voz-first path: useful chunks first, then natural conversation and real-world listening. */
-export const LEVELS: Level[] = [
+const OLD_LEVELS: Level[] = [
   {
     n: 1,
     stage: "A0 · Começo",
@@ -834,3 +835,9 @@ export const LEVELS: Level[] = [
     ],
   },
 ];
+
+/** Curriculum v6 classes replace the old lessons of the same number; Class 1 stays as approved. */
+export const LEVELS: Level[] = [
+  ...OLD_LEVELS.map((level) => NEW_LEVELS.find((item) => item.n === level.n) ?? level),
+  ...NEW_LEVELS.filter((item) => !OLD_LEVELS.some((level) => level.n === item.n)),
+].sort((a, b) => a.n - b.n);
