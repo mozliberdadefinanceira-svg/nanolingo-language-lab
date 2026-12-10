@@ -3,6 +3,7 @@
 - [x] Classes 2 e 3: conteúdo e percurso guiado integrados; aulas 2.1 e 3.1 percorridas até à conclusão com voz simulada.
 - [x] Não gerar novas gravações Sulafat por decisão do dono; usar voz do aparelho por agora.
 - [ ] Rever e ativar os textos preparados das Classes 4–7 (ainda não integrados na lista).
+- [ ] Regra do dono: nenhuma aula fora do currículo/documentação; conferir Classes 2–12 contra o documento e retirar extras.
 - [ ] Escrever e integrar Classes 8–12; retirar aulas antigas só após verificar as substitutas.
 - [ ] Completar palavras de passagem tocáveis, banco com encontros, leitura, escrita, conversa livre e exame B1.
 - [ ] Rever migração do progresso de aulas antigas e testar todas as novas aulas, incluindo voz real no telefone.

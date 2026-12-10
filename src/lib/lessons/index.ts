@@ -2,9 +2,18 @@ import type { Level } from "../content";
 import { classLevel, type ClassSpec, type LessonSpec } from "./spec";
 import { CLASS_2 } from "./class-02";
 import { CLASS_3 } from "./class-03";
+import { CLASS_4 } from "./class-04";
+import { CLASS_5 } from "./class-05";
+import { CLASS_6 } from "./class-06";
+import { CLASS_7 } from "./class-07";
+import { CLASS_8 } from "./class-08";
+import { CLASS_9 } from "./class-09";
+import { CLASS_10 } from "./class-10";
+import { CLASS_11 } from "./class-11";
+import { CLASS_12 } from "./class-12";
 
 /** Curriculum v6 classes, replacing the old lessons of the same class number. */
-export const NEW_CLASSES: ClassSpec[] = [CLASS_2, CLASS_3];
+export const NEW_CLASSES: ClassSpec[] = [CLASS_2, CLASS_3, CLASS_4, CLASS_5, CLASS_6, CLASS_7, CLASS_8, CLASS_9, CLASS_10, CLASS_11, CLASS_12];
 export const NEW_LEVELS: Level[] = NEW_CLASSES.map(classLevel);
 
 const byId = new Map<string, { spec: LessonSpec; classN: number }>();

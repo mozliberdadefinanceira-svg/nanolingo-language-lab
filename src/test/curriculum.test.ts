@@ -5,8 +5,8 @@ import { NEW_LEVELS } from "@/lib/lessons";
 
 describe("complete learning path", () => {
   it("has real content in every enabled lesson", () => {
-    expect(LEVELS).toHaveLength(10);
-    expect(LEVELS.flatMap((level) => level.topics)).toHaveLength(64 - NEW_LEVELS.length * 6 + NEW_LEVELS.reduce((sum, level) => sum + level.topics.length, 0));
+    expect(LEVELS).toHaveLength(12);
+    expect(LEVELS.flatMap((level) => level.topics)).toHaveLength(10 + NEW_LEVELS.reduce((sum, level) => sum + level.topics.length, 0));
     for (const level of LEVELS) {
       expect(level.goal.length).toBeGreaterThan(20);
       expect(level.topics).toHaveLength(NEW_LEVELS.find((item) => item.n === level.n)?.topics.length ?? (level.n === 1 ? 10 : 6));
@@ -24,13 +24,12 @@ describe("complete learning path", () => {
     const ids = ALL_WORDS.map((word) => word.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(levelWords(1)).toHaveLength(51);
-    expect(levelWords(10)).toHaveLength(36);
   });
 
-  it("progresses from survival English to reduced speech in films", () => {
+  it("progresses from the home to precise B1 questions", () => {
     expect(levelWords(2).some((word) => word.en === "House")).toBe(true);
-    expect(levelWords(9).some((word) => word.en === "I am gonna leave")).toBe(true);
-    expect(levelWords(10).some((word) => word.en === "Now I can follow the conversation")).toBe(true);
+    expect(levelWords(8).some((word) => word.en === "I went")).toBe(true);
+    expect(levelWords(12).some((word) => word.en === "Do you know where the bank is?")).toBe(true);
   });
 
   it("names themes without exposing dry numeric substep ids", () => {

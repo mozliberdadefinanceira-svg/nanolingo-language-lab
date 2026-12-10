@@ -23,8 +23,8 @@ describe("recorded-only curriculum", () => {
       expect(clip?.end).toBeGreaterThan(clip?.start ?? Infinity);
     }
   });
-  it("covers each of the ten classes with recorded lesson instructions", () => {
-    expect(LEVELS).toHaveLength(10);
+  it("covers every legacy lesson with recorded lesson instructions", () => {
+    expect(LEVELS).toHaveLength(12);
     for (const level of LEVELS) for (const topic of level.topics.filter((item) => !isNewCurriculumTopic(item.id))) for (const word of topic.words) {
       expect(recordedSequence(lessonInstruction("sayEn", word, "mz", true), true), word.en).toBeDefined();
     }

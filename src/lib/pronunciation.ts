@@ -9,6 +9,7 @@ const PHONETIC_GUIDES: Record<string, string> = dictionary;
  */
 const GUIDES: Record<string, string> = {
   "wi-fi": "uái-fái",
+  "1990": "nain-tín nain-ti", "2019": "tuén-ti nain-tín", "2020": "tuén-ti tuén-ti", "2023": "tuén-ti tuén-ti thri",
   a: "â", about: "â-báut", after: "áf-târ", afternoon: "af-târ-nún", again: "â-guén",
   all: "ól", already: "ól-ré-di", am: "ém", ambulance: "ém-biâ-lâns", an: "én", and: "énd",
   are: "ar", airport: "ér-pôrt", arrived: "â-ráivd", at: "ét", away: "â-uêi",
@@ -70,7 +71,8 @@ function approximate(word: string) {
 
 export function pronunciationTokens(text: string): PronunciationToken[] {
   return text.trim().split(/\s+/).filter(Boolean).map((text) => {
-    const key = normalizeWord(text);
+    // Years ("2020") have no letters; look them up by their digits.
+    const key = normalizeWord(text) || text.replace(/\D/g, "");
     return { text, guide: GUIDES[key] ?? PHONETIC_GUIDES[key] ?? (key === "wi" ? "uái" : approximate(key)) };
   });
 }
