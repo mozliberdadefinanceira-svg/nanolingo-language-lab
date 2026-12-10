@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796889509787,
+      "tag": "0000_nanolingo_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796889636187,
+      "tag": "0001_nanolingo_payments_partners",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796889669616,
+      "tag": "0002_admin_full_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796889704945,
+      "tag": "0003_launch_offer_on_first_view",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796889738254,
+      "tag": "0004_reset_launch_offers_100_200",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796889776178,
+      "tag": "0005_campaign_visit_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796889795464,
+      "tag": "0006_restrict_campaign_table_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796889807660,
+      "tag": "0007_verify_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796889832905,
+      "tag": "0008_oral_defense_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796889857955,
+      "tag": "0009_defense_retry_two_hours",
+      "breakpoints": true
+    }
+  ]
+}
