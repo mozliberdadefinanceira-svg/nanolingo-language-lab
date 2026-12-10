@@ -1,13 +1,13 @@
-## Currículo v6 — Classes 2 a 12 (em curso; sem publicar)
+## Currículo v6 — Classes 2 a 12 (aulas ativas; sem publicar)
 - [x] Ler currículo enviado; manter a 1ª Classe intacta e reutilizar o seu formato.
 - [x] Classes 2 e 3: conteúdo e percurso guiado integrados; aulas 2.1 e 3.1 percorridas até à conclusão com voz simulada.
 - [x] Não gerar novas gravações Sulafat por decisão do dono; usar voz do aparelho por agora.
-- [ ] Rever e ativar os textos preparados das Classes 4–7 (ainda não integrados na lista).
-- [ ] Regra do dono: nenhuma aula fora do currículo/documentação; conferir Classes 2–12 contra o documento e retirar extras.
-- [ ] Escrever e integrar Classes 8–12; retirar aulas antigas só após verificar as substitutas.
-- [ ] Completar palavras de passagem tocáveis, banco com encontros, leitura, escrita, conversa livre e exame B1.
-- [ ] Rever migração do progresso de aulas antigas e testar todas as novas aulas, incluindo voz real no telefone.
-- [ ] Concluir testes gerais e validação pedagógica. Continuação aguarda créditos disponíveis: saldo esgotou durante esta etapa.
+- [x] Classes 4–7 revistas contra o documento e ativadas (4: 21 aulas, 5: 20, 6: 28, 7: 39).
+- [x] Classes 8–12 escritas e ativadas só com os temas do documento (8: 15 aulas, 9: 15, 10: 18, 11: 12, 12: 14); aulas antigas das Classes 2–10 já não aparecem.
+- [x] Regra do dono: nenhuma aula fora do currículo/documentação; títulos das Classes 2–12 conferidos com o documento.
+- [ ] Faixas de habilidades do documento ainda por construir (precisam de ecrãs novos, não são aulas de voz): leitura e escrita das Classes 8–12, escuta longa da 10ª, mediação, conversa livre com correção e exame do B1.
+- [ ] Palavras de passagem tocáveis nas Classes 4–12 e banco de palavras com contagem de encontros.
+- [ ] Testar com voz real no telefone; gravações Sulafat das classes novas só quando o dono pedir.
 
 # NanoLingo — expansão da trilha
 
