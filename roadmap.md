@@ -297,6 +297,6 @@
 - [x] Escrever e ativar apenas as aulas dos temas do currículo v6, no formato da 1ª Classe, sem novas gravações: 81 aulas (16: 10; 17: 8; 18: 7; 19: 16; 20: 10; 21: 7; 22: 11; 23: 7; 24: 5).
 - [x] Validar cobertura do documento e regras: 864 testes passam, um teste antigo suspenso; cada aula mapeada a tema, subdivisão, complementar ou conversa final do currículo.
 - [x] Abrir as 81 aulas na aplicação com aluno de teste; verificar 24 classes/344 temas na página inicial e apresentação da aula 24.1 em telefone sem overflow.
-- [ ] Concluir uma aula por nova classe com fala simulada.
+- [x] Concluir uma aula por nova classe com fala simulada: 16.8, 17.2, 18.4, 19.7, 20.5, 21.3, 22.4, 23.5 e 24.3 passaram por explicação, prática, exercício e provinha até à conquista do tema, sem erros de página. Voz/microfone físicos não verificados.
 - [x] Atualizar contagem de classes e temas: 24 classes, 344 temas; contagem derivada do conteúdo ativo.
 - [ ] Exames completos B2/C1/C2, certificação, projeto entregue, escutas reais longas e atividades livres de leitura/escrita/mediação: continuam fora desta atualização das aulas guiadas.
