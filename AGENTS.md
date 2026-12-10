@@ -82,3 +82,4 @@ use the editor.
 - Curriculum v6 authoring lives in `src/lib/lessons`; only `NEW_CLASSES` entries replace legacy classes, so unreviewed drafts cannot silently change the learner path.
 - Guided curriculum lessons reuse ClassOneLesson and shared quiz helpers; strict Sulafat scope remains limited to recorded Class 1 themes, so new lessons can use device speech without changing Class 1.
 - Curriculum lessons mirror the owner's curriculum document theme by theme; never add a lesson, theme or item group that the document does not list, because the owner approves content only through that document.
+- Derive displayed curriculum totals from LEVELS, so adding an approved class cannot leave stale class or topic counts.

@@ -5,7 +5,7 @@ import { NEW_LEVELS } from "@/lib/lessons";
 
 describe("complete learning path", () => {
   it("has real content in every enabled lesson", () => {
-    expect(LEVELS).toHaveLength(15);
+    expect(LEVELS).toHaveLength(24);
     expect(LEVELS.flatMap((level) => level.topics)).toHaveLength(10 + NEW_LEVELS.reduce((sum, level) => sum + level.topics.length, 0));
     for (const level of LEVELS) {
       expect(level.goal.length).toBeGreaterThan(20);

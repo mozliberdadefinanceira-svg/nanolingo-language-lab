@@ -1,7 +1,7 @@
 import type { Level, Topic, Word } from "../content";
 
 /**
- * Compact authoring format for Classes 2–12 (curriculum v6). Each lesson follows the approved
+ * Compact authoring format for Classes 2–24 (curriculum v6). Each lesson follows the approved
  * Class 1 classroom: explanation, meaning, American pronunciation, spoken repetition, two-way
  * exercise and an unaided 85% quiz. At most six new items per lesson; passage words never count.
  */

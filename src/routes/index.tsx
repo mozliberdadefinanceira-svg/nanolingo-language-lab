@@ -35,7 +35,7 @@ import salesPoster from "@/assets/nanolingo-life-poster.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "NanoLingo — Do zero à conversa em inglês" },
-    { name: "description", content: "Uma trilha completa de inglês americano: 15 classes ou séries, 263 temas por voz, da primeira palavra aos filmes sem legendas." },
+    { name: "description", content: `Aprende inglês americano com ${LEVELS.length} classes e ${LEVELS.reduce((sum, level) => sum + level.topics.length, 0)} temas por voz, da primeira palavra à comunicação avançada.` },
     { property: "og:title", content: "NanoLingo — Do zero à conversa em inglês" },
     { property: "og:description", content: "Aprende inglês americano com a tua voz e chega às conversas e aos filmes." },
     { property: "og:type", content: "website" },
@@ -165,7 +165,7 @@ function Home() {
       <div className="mb-5">
         <Button variant="outline" onClick={() => setShowClasses(!showClasses)} aria-expanded={showClasses} aria-controls="classes-list" className="h-auto w-full whitespace-normal py-3"><ChevronDown className={showClasses ? "rotate-180" : ""} />{showClasses ? "Recolher Classes e temas" : "Ver todas as Classes e temas"}</Button>
         <h2 className="mt-5 font-display text-2xl font-bold">{showClasses ? "Todas as Classes" : `A tua Classe ${activeLevel ?? 10}`}</h2>
-        {showClasses && <p className="text-sm text-muted-foreground">15 Classes · 263 temas · mais de 1.100 expressões úteis.</p>}
+        {showClasses && <p className="text-sm text-muted-foreground">{LEVELS.length} Classes · {LEVELS.reduce((sum, level) => sum + level.topics.length, 0)} temas · mais de 1.100 expressões úteis.</p>}
       </div>
 
       <div id="classes-list">{LEVELS.filter((l) => showClasses || l.n === (activeLevel ?? 10)).map((l) => {

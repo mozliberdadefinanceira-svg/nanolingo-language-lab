@@ -292,3 +292,11 @@
 - [x] Aulas das Classes 13 (13 aulas), 14 (9) e 15 (9) escritas a partir do documento e ativadas; 770 testes passam.
 - [ ] Percorrer aulas das Classes 13–15 na aplicação com aluno simulado (não foi feito: os créditos acabaram).
 - [ ] Faixa de habilidades das Classes 13–15 (pronúncia, escuta, leitura, escrita) — não são aulas de voz.
+
+## Currículo v6 — Classes 16 a 24
+- [x] Escrever e ativar apenas as aulas dos temas do currículo v6, no formato da 1ª Classe, sem novas gravações: 81 aulas (16: 10; 17: 8; 18: 7; 19: 16; 20: 10; 21: 7; 22: 11; 23: 7; 24: 5).
+- [x] Validar cobertura do documento e regras: 864 testes passam, um teste antigo suspenso; cada aula mapeada a tema, subdivisão, complementar ou conversa final do currículo.
+- [x] Abrir as 81 aulas na aplicação com aluno de teste; verificar 24 classes/344 temas na página inicial e apresentação da aula 24.1 em telefone sem overflow.
+- [ ] Concluir uma aula por nova classe com fala simulada.
+- [x] Atualizar contagem de classes e temas: 24 classes, 344 temas; contagem derivada do conteúdo ativo.
+- [ ] Exames completos B2/C1/C2, certificação, projeto entregue, escutas reais longas e atividades livres de leitura/escrita/mediação: continuam fora desta atualização das aulas guiadas.

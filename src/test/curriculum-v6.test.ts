@@ -6,7 +6,7 @@ import { classOneBlocks, classOneQuiz, classOneQuizRequired, guidedCombos, isGui
 const lessons = NEW_CLASSES.flatMap((spec) => spec.lessons.map((lesson) => ({ spec, lesson })));
 const BRITISH = /\b(colour|centre|grey|trousers|favourite|travelled|neighbour|theatre|organise|realise|programme|lorry|flat|mobile phone|petrol|holiday)\b/i;
 
-describe("curriculum v6 (Classes 2–15)", () => {
+describe("curriculum v6 (Classes 2–24)", () => {
   it("replaces the old lessons of each new class and keeps Class 1 untouched", () => {
     for (const spec of NEW_CLASSES) {
       const level = LEVELS.find((item) => item.n === spec.n);
