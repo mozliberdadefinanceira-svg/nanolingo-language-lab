@@ -287,3 +287,8 @@
 - [x] Conferir que todas as aulas vieram: 64 temas (10 na 1ª Classe, 6 em cada uma das Classes 2–10) abrem sem erros; 422 áudios/imagens presentes.
 - [ ] Importar alunos/progresso do projeto antigo: aguarda exportação das tabelas.
 - [ ] Atribuir administrador ao dono depois de criar conta aqui.
+
+## Currículo v6 — Classes 13 a 15
+- [x] Aulas das Classes 13 (13 aulas), 14 (9) e 15 (9) escritas a partir do documento e ativadas; 770 testes passam.
+- [ ] Percorrer aulas das Classes 13–15 na aplicação com aluno simulado (não foi feito: os créditos acabaram).
+- [ ] Faixa de habilidades das Classes 13–15 (pronúncia, escuta, leitura, escrita) — não são aulas de voz.

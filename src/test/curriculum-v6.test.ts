@@ -6,7 +6,7 @@ import { classOneBlocks, classOneQuiz, classOneQuizRequired, guidedCombos, isGui
 const lessons = NEW_CLASSES.flatMap((spec) => spec.lessons.map((lesson) => ({ spec, lesson })));
 const BRITISH = /\b(colour|centre|grey|trousers|favourite|travelled|neighbour|theatre|organise|realise|programme|lorry|flat|mobile phone|petrol|holiday)\b/i;
 
-describe("curriculum v6 (Classes 2–12)", () => {
+describe("curriculum v6 (Classes 2–15)", () => {
   it("replaces the old lessons of each new class and keeps Class 1 untouched", () => {
     for (const spec of NEW_CLASSES) {
       const level = LEVELS.find((item) => item.n === spec.n);
@@ -25,8 +25,8 @@ describe("curriculum v6 (Classes 2–12)", () => {
     // At most six new items; a full conjugation (7 persons) counts as one structure.
     expect(lesson.items.length).toBeGreaterThan(0);
     expect(lesson.items.length).toBeLessThanOrEqual(7);
-    // Passage words: up to 3 in Classes 2–7, up to 5 in Classes 8–12.
-    expect((lesson.passage ?? []).length).toBeLessThanOrEqual(n <= 7 ? 3 : 5);
+    // Passage words: up to 3 in Classes 2–7, up to 5 in Classes 8–12, no fixed number from Class 13.
+    expect((lesson.passage ?? []).length).toBeLessThanOrEqual(n <= 7 ? 3 : n <= 12 ? 5 : Infinity);
     expect(lesson.combos.length).toBeGreaterThanOrEqual(2);
     expect(lesson.combos.some(([, , direction]) => direction === "en-pt")).toBe(true);
     expect(lesson.combos.some(([, , direction]) => direction === "pt-en")).toBe(true);
