@@ -4,6 +4,7 @@ import { roundPassed, type RoundResult } from "./certification";
 import type { RewardCollection } from "./rewards";
 import { accountKey, subscribeAccount } from "./local-account";
 import { startLevelNumber, startTopicId, topicPosition } from "./plans";
+import type { SkillWorkEntry } from "./skills/shared";
 
 export type WordStat = { correct: number; wrong: number; streak: number; status: "green" | "yellow" | "red"; box?: number; due?: string };
 
@@ -40,6 +41,8 @@ export type Progress = {
   rewards?: RewardCollection;
   /** Class 1 quiz misses carried into later themes until answered correctly. */
   classOneCarry?: string[];
+  /** Drafts and feedback from curriculum skill tracks, merged by each activity's latest edit. */
+  skillWork?: Record<string, SkillWorkEntry>;
   profile?: { reason: string; dailyMinutes: number; level: string };
 };
 

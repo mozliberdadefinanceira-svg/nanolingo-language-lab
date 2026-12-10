@@ -33,6 +33,7 @@ import { Route as AuthenticatedAdministracaoSolicitacoesRouteImport } from './ro
 import { Route as AuthenticatedDefesaLevelRouteImport } from './routes/_authenticated/defesa.$level'
 import { Route as AuthenticatedDialogoIdRouteImport } from './routes/_authenticated/dialogo.$id'
 import { Route as AuthenticatedExameLevelRouteImport } from './routes/_authenticated/exame.$level'
+import { Route as AuthenticatedHabilidadesClassRouteImport } from './routes/_authenticated/habilidades.$class'
 import { Route as AuthenticatedLicaoIdRouteImport } from './routes/_authenticated/licao.$id'
 import { Route as AuthenticatedResumoLevelRouteImport } from './routes/_authenticated/resumo.$level'
 import { Route as AuthenticatedAvaliacaoLevelPartRouteImport } from './routes/_authenticated/avaliacao.$level.$part'
@@ -163,6 +164,12 @@ const AuthenticatedExameLevelRoute = AuthenticatedExameLevelRouteImport.update({
   path: '/exame/$level',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHabilidadesClassRoute =
+  AuthenticatedHabilidadesClassRouteImport.update({
+    id: '/habilidades/$class',
+    path: '/habilidades/$class',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedLicaoIdRoute = AuthenticatedLicaoIdRouteImport.update({
   id: '/licao/$id',
   path: '/licao/$id',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/defesa/$level': typeof AuthenticatedDefesaLevelRoute
   '/dialogo/$id': typeof AuthenticatedDialogoIdRoute
   '/exame/$level': typeof AuthenticatedExameLevelRoute
+  '/habilidades/$class': typeof AuthenticatedHabilidadesClassRoute
   '/licao/$id': typeof AuthenticatedLicaoIdRoute
   '/resumo/$level': typeof AuthenticatedResumoLevelRoute
   '/avaliacao/$level/$part': typeof AuthenticatedAvaliacaoLevelPartRoute
@@ -233,6 +241,7 @@ export interface FileRoutesByTo {
   '/defesa/$level': typeof AuthenticatedDefesaLevelRoute
   '/dialogo/$id': typeof AuthenticatedDialogoIdRoute
   '/exame/$level': typeof AuthenticatedExameLevelRoute
+  '/habilidades/$class': typeof AuthenticatedHabilidadesClassRoute
   '/licao/$id': typeof AuthenticatedLicaoIdRoute
   '/resumo/$level': typeof AuthenticatedResumoLevelRoute
   '/avaliacao/$level/$part': typeof AuthenticatedAvaliacaoLevelPartRoute
@@ -263,6 +272,7 @@ export interface FileRoutesById {
   '/_authenticated/defesa/$level': typeof AuthenticatedDefesaLevelRoute
   '/_authenticated/dialogo/$id': typeof AuthenticatedDialogoIdRoute
   '/_authenticated/exame/$level': typeof AuthenticatedExameLevelRoute
+  '/_authenticated/habilidades/$class': typeof AuthenticatedHabilidadesClassRoute
   '/_authenticated/licao/$id': typeof AuthenticatedLicaoIdRoute
   '/_authenticated/resumo/$level': typeof AuthenticatedResumoLevelRoute
   '/_authenticated/avaliacao/$level/$part': typeof AuthenticatedAvaliacaoLevelPartRoute
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/defesa/$level'
     | '/dialogo/$id'
     | '/exame/$level'
+    | '/habilidades/$class'
     | '/licao/$id'
     | '/resumo/$level'
     | '/avaliacao/$level/$part'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/defesa/$level'
     | '/dialogo/$id'
     | '/exame/$level'
+    | '/habilidades/$class'
     | '/licao/$id'
     | '/resumo/$level'
     | '/avaliacao/$level/$part'
@@ -350,6 +362,7 @@ export interface FileRouteTypes {
     | '/_authenticated/defesa/$level'
     | '/_authenticated/dialogo/$id'
     | '/_authenticated/exame/$level'
+    | '/_authenticated/habilidades/$class'
     | '/_authenticated/licao/$id'
     | '/_authenticated/resumo/$level'
     | '/_authenticated/avaliacao/$level/$part'
@@ -532,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedExameLevelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/habilidades/$class': {
+      id: '/_authenticated/habilidades/$class'
+      path: '/habilidades/$class'
+      fullPath: '/habilidades/$class'
+      preLoaderRoute: typeof AuthenticatedHabilidadesClassRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/licao/$id': {
       id: '/_authenticated/licao/$id'
       path: '/licao/$id'
@@ -577,6 +597,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDefesaLevelRoute: typeof AuthenticatedDefesaLevelRoute
   AuthenticatedDialogoIdRoute: typeof AuthenticatedDialogoIdRoute
   AuthenticatedExameLevelRoute: typeof AuthenticatedExameLevelRoute
+  AuthenticatedHabilidadesClassRoute: typeof AuthenticatedHabilidadesClassRoute
   AuthenticatedLicaoIdRoute: typeof AuthenticatedLicaoIdRoute
   AuthenticatedResumoLevelRoute: typeof AuthenticatedResumoLevelRoute
   AuthenticatedAvaliacaoLevelPartRoute: typeof AuthenticatedAvaliacaoLevelPartRoute
@@ -607,6 +628,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDefesaLevelRoute: AuthenticatedDefesaLevelRoute,
   AuthenticatedDialogoIdRoute: AuthenticatedDialogoIdRoute,
   AuthenticatedExameLevelRoute: AuthenticatedExameLevelRoute,
+  AuthenticatedHabilidadesClassRoute: AuthenticatedHabilidadesClassRoute,
   AuthenticatedLicaoIdRoute: AuthenticatedLicaoIdRoute,
   AuthenticatedResumoLevelRoute: AuthenticatedResumoLevelRoute,
   AuthenticatedAvaliacaoLevelPartRoute: AuthenticatedAvaliacaoLevelPartRoute,

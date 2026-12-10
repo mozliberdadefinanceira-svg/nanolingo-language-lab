@@ -4,7 +4,7 @@ import { signedInUserId } from "@/lib/cloud-sync";
 import { localAccountId, subscribeAccount } from "@/lib/local-account";
 import { formatSpoken } from "@/lib/warmth";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { ChevronDown, Flame, Lock, Play, RotateCcw, Trophy, Volume2, X } from "lucide-react";
+import { ChevronDown, Flame, GraduationCap, Lock, Play, RotateCcw, Trophy, Volume2, X } from "lucide-react";
 import { Shell, Dot } from "@/components/Shell";
 import { WordVisual } from "@/components/WordVisual";
 import { LEVELS, levelWords, ptOf, gradeName, topicLabel } from "@/lib/content";
@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import { LaunchOfferBanner, LaunchOfferModal } from "@/components/LaunchOfferModal";
 import { WhatsAppShare } from "@/components/WhatsAppShare";
 import { StartLessonButton } from "@/components/InstallApp";
+import { hasSkillTracks } from "@/lib/skills";
 
 import { SalesPage } from "@/components/SalesPage";
 import { salesPricesQuery } from "@/lib/sales.functions";
@@ -187,6 +188,15 @@ function Home() {
             <div className="border-t border-border px-3 pb-3 pt-3">
               <p className="mb-3 px-1 text-sm text-muted-foreground">{l.goal}</p>
               <Link to="/resumo/$level" params={{ level: String(l.n) }} className="mb-4 ml-1 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-sm font-bold text-secondary-foreground">📖 Resumo da {gradeName(l.n, p.locale)}</Link>
+              {hasSkillTracks(l.n) && (open ? (
+                <Link to="/habilidades/$class" params={{ class: String(l.n) }} search={{}} className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-accent/40 bg-accent/10 p-3 font-bold">
+                  <GraduationCap className="h-6 w-6 shrink-0 text-primary" />
+                  <span className="min-w-0 flex-1"><span className="block">Faixa de habilidades</span><span className="block text-xs font-normal text-muted-foreground">Leitura, escrita, conversa e práticas desta classe</span></span>
+                  <Play className="h-4 w-4 shrink-0 text-primary" />
+                </Link>
+              ) : (
+                <div className="mb-4 flex items-center gap-3 rounded-2xl bg-muted p-3 text-sm font-semibold text-muted-foreground"><GraduationCap className="h-5 w-5" />Habilidades abrem com a classe</div>
+              ))}
               {!open && <p className="mb-3 rounded-2xl bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground">{l.n===2?"Passa na defesa da":"Passa no exame da"} {gradeName(l.n - 1, p.locale)} para praticar estes temas.</p>}
               <div className="space-y-2">
                 {l.topics.map((t) => {

@@ -300,3 +300,11 @@
 - [x] Concluir uma aula por nova classe com fala simulada: 16.8, 17.2, 18.4, 19.7, 20.5, 21.3, 22.4, 23.5 e 24.3 passaram por explicação, prática, exercício e provinha até à conquista do tema, sem erros de página. Voz/microfone físicos não verificados.
 - [x] Atualizar contagem de classes e temas: 24 classes, 344 temas; contagem derivada do conteúdo ativo.
 - [ ] Exames completos B2/C1/C2, certificação, projeto entregue, escutas reais longas e atividades livres de leitura/escrita/mediação: continuam fora desta atualização das aulas guiadas.
+
+## Currículo v6 — Faixas de habilidades das Classes 8 a 24
+- [x] Criar a área de habilidades por classe, sem alterar as provinhas nem desbloquear exames ou certificação.
+- [x] Leitura com toque na palavra e escrita corrigida nas Classes 8–24; formulário americano e mensagem curta na 8ª; formatos e extensões previstos no currículo nas restantes.
+- [x] Escuta longa na 10ª; pronúncia, escuta, leitura e escrita nas 13ª–15ª; gravações humanas reais com fonte visível nas 16ª–24ª.
+- [x] Conversa livre com correção a partir da 8ª e mediação progressiva da 10ª à 24ª, por voz ou teclado, sem pontuação de exame; nas Classes 16–24 o texto-fonte pode ser substituído pelo aluno.
+- [x] Projeto final da 24ª: tema, fontes, relatório de 800–1.000 palavras, apresentação de 10 minutos e perguntas, sem certificação.
+- [x] Guardar textos e correções no progresso da conta com união pela edição mais recente. Verificação de tipos concluída sem erros; testes e publicação ficaram fora deste pedido.

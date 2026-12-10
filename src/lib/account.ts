@@ -72,6 +72,12 @@ export function mergeProgress(local: Progress, remote: Partial<Progress> | null 
     for (const [id, result] of Object.entries(local[key] ?? {})) if (roundPassed(result)) records[id] = result;
     out[key] = records;
   }
+  const skillWork = { ...remote.skillWork };
+  for (const [id, work] of Object.entries(local.skillWork ?? {})) {
+    const other = skillWork[id];
+    if (!other || work.updatedAt >= other.updatedAt) skillWork[id] = work;
+  }
+  if (Object.keys(skillWork).length) out.skillWork = skillWork;
   out.defensesPassed = union(local.defensesPassed, remote.defensesPassed);
   const lists = ["focus", "checkpoints", "dialogs", "guidesSeen"] as const;
   for (const k of lists) { const v = union(local[k], remote[k]); if (v.length) out[k] = v; }
