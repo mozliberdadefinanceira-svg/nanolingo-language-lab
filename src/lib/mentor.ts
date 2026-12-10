@@ -1,3 +1,4 @@
+import { passageBankWords } from "./passage/progress";
 import { assetUrl } from "@/lib/asset-url";
 import full from "@/assets/nanolingo-full.png.asset.json";
 import half from "@/assets/nanolingo-half.png.asset.json";
@@ -15,7 +16,7 @@ export function bookWords(p: Progress): Word[] {
   const ids = new Set([...Object.keys(p.words), ...(p.focus ?? [])]);
   const practiced = ALL_WORDS.filter((w) => ids.has(w.id));
   const base = practiced.length ? practiced : ALL_WORDS.slice(0, 6);
-  return [...new Map([...base, ...getPersonalItems(), ...rewardWords(p.rewards)].map((w) => [w.id, w])).values()];
+  return [...new Map([...base, ...getPersonalItems(), ...rewardWords(p.rewards), ...passageBankWords(p)].map((w) => [w.id, w])).values()];
 }
 export type MentorLine = { pt: string; en: string };
 export const MENTOR_LINES: Record<"welcome" | "win" | "book" | "streak", MentorLine[]> = {

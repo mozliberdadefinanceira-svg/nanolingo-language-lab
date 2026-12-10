@@ -1,3 +1,4 @@
+import { PassageWords, lessonPassageExamples } from "@/components/PassageWords";
 import { useGreetingsAutoMic } from "@/lib/greetings-auto-mic";
 import { setVoiceScope } from "@/lib/voice-audio";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -86,6 +87,7 @@ export function ClassOneLesson({
   const [subtitles, setSubtitles] = useState(true);
   const [showProgress, setShowProgress] = useState(true);
   const completed = useRef(false);
+  const passageInterrupted = useRef(false);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const passedScore = useRef(0);
   const blocks = useMemo(
@@ -228,6 +230,13 @@ export function ClassOneLesson({
     }
   };
   const togglePause = () => {
+    if (paused && passageInterrupted.current) {
+      passageInterrupted.current = false;
+      if (phase === "repeat") setPhase("teach");
+      setReplay((value) => value + 1);
+      setPaused(false);
+      return;
+    }
     if (paused) resumeSpeech();
     else pauseSpeech();
     setPaused((value) => !value);
@@ -410,6 +419,12 @@ export function ClassOneLesson({
               <small aria-label="Como se lê">🗣️ {block.repeat?.reading ?? pronunciationGuide(visibleReference.en)}</small>
             </div>
           )}
+          <PassageWords
+            key={`${topic.id}-${block.id}`}
+            topicId={topic.id}
+            examples={block.id.startsWith("passage-") ? lessonPassageExamples(topic.id) : block.parts.filter((part) => part.lang.startsWith("en")).map((part) => part.text)}
+            onInspect={() => { passageInterrupted.current = true; cancelSpeech(); setPaused(true); }}
+          />
           <details className="studio-transcript">
             <summary>Ler a explicação completa</summary>
             <div>

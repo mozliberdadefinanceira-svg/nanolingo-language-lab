@@ -1,4 +1,5 @@
 import type { Level } from "../content";
+import { withPassageWords } from "../passage/catalog";
 import { classLevel, type ClassSpec, type LessonSpec } from "./spec";
 import { CLASS_2 } from "./class-02";
 import { CLASS_3 } from "./class-03";
@@ -25,7 +26,7 @@ import { CLASS_23 } from "./class-23";
 import { CLASS_24 } from "./class-24";
 
 /** Curriculum v6 classes, replacing the old lessons of the same class number. */
-export const NEW_CLASSES: ClassSpec[] = [CLASS_2, CLASS_3, CLASS_4, CLASS_5, CLASS_6, CLASS_7, CLASS_8, CLASS_9, CLASS_10, CLASS_11, CLASS_12, CLASS_13, CLASS_14, CLASS_15, CLASS_16, CLASS_17, CLASS_18, CLASS_19, CLASS_20, CLASS_21, CLASS_22, CLASS_23, CLASS_24];
+export const NEW_CLASSES: ClassSpec[] = [CLASS_2, CLASS_3, CLASS_4, CLASS_5, CLASS_6, CLASS_7, CLASS_8, CLASS_9, CLASS_10, CLASS_11, CLASS_12, CLASS_13, CLASS_14, CLASS_15, CLASS_16, CLASS_17, CLASS_18, CLASS_19, CLASS_20, CLASS_21, CLASS_22, CLASS_23, CLASS_24].map(withPassageWords);
 export const NEW_LEVELS: Level[] = NEW_CLASSES.map(classLevel);
 
 const byId = new Map<string, { spec: LessonSpec; classN: number }>();

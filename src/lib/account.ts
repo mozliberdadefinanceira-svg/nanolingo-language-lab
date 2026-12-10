@@ -1,3 +1,4 @@
+import { mergePassageBanks } from "./passage/progress";
 import { roundPassed, type RoundResult } from "./certification";
 import type { Locale } from "./content";
 import type { Progress, WordStat } from "./progress";
@@ -78,6 +79,7 @@ export function mergeProgress(local: Progress, remote: Partial<Progress> | null 
     if (!other || work.updatedAt >= other.updatedAt) skillWork[id] = work;
   }
   if (Object.keys(skillWork).length) out.skillWork = skillWork;
+  if (local.passageBank || remote.passageBank) out.passageBank = mergePassageBanks(local.passageBank, remote.passageBank);
   out.defensesPassed = union(local.defensesPassed, remote.defensesPassed);
   const lists = ["focus", "checkpoints", "dialogs", "guidesSeen"] as const;
   for (const k of lists) { const v = union(local[k], remote[k]); if (v.length) out[k] = v; }

@@ -4,6 +4,7 @@ import { CheckCircle2, X } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { Session, drillSteps } from "@/components/Session";
 import { ALL_WORDS, shuffle, type Word } from "@/lib/content";
+import { passageBankWords } from "@/lib/passage/progress";
 import { getPersonalItems } from "@/lib/personal";
 import { reviewIds, useProgress } from "@/lib/progress";
 import { Mentor } from "@/components/Mentor";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/revisao")({
 function Review() {
   const p = useProgress();
   const [words] = useState<Word[]>(() => {
-    const all = [...ALL_WORDS, ...getPersonalItems()];
+    const all = [...ALL_WORDS, ...getPersonalItems(), ...passageBankWords(p)];
     return shuffle(
       reviewIds(p)
         .map((id) => all.find((w) => w.id === id))

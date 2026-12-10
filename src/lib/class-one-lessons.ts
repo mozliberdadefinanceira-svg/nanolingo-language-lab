@@ -2,6 +2,7 @@ import { enAnswers, LEVELS, ptAnswers, ptOf, type Locale, type Topic, type Word 
 import { matchKind, normalize, speechLang, type SpokenPart } from "./speech";
 import { CLASS_ONE_COACHING, classOneRepeatSeconds } from "./class-one-coaching";
 import { GREETINGS_COMBOS, GREETINGS_CONVERSATION_START, GREETINGS_INTRO, GREETINGS_OPENING_BACK, GREETINGS_OPENING_FIRST, GREETINGS_PRONUNCIATION, GREETINGS_REPEAT, GREETINGS_TEACHING, isGreetingsTopic } from "./greetings-lesson";
+import { containsPassage, passageHelp } from "./passage/catalog";
 import { isNewCurriculumTopic, newLesson } from "./lessons";
 import type { GreetingCombo } from "./greetings-lesson";
 import { CLASS_ONE_COMBOS, CLASS_ONE_HARD_WORDS, CLASS_ONE_OPENING_BACK, CLASS_ONE_OPENING_FIRST, hasCompleteClassOneSulafat } from "./class-one-experience";
@@ -1010,7 +1011,11 @@ function passageBlock(topicId: string, locale: Locale): TeacherBlock | undefined
     scene: scene("📝", "👂"),
     parts: [
       { text: "Nos exemplos apareceram algumas palavras extra. Não contam para a provinha; vão voltar noutras aulas.", lang },
-      ...words.flatMap(([en, pt]): SpokenPart[] => [{ text: en, lang: "en-US", translation: pt }, { text: pt, lang }]),
+      ...(guidedClassNumber(topicId) >= 4 && guidedClassNumber(topicId) <= 12
+        ? [{ text: passageHelp(guidedClassNumber(topicId)) === "context"
+            ? "Lê o exemplo e tenta adivinhar a palavra sublinhada. Toca para confirmar o significado e ouvir inglês americano."
+            : "Toca nas palavras sublinhadas para ouvir inglês americano e descobrir o significado.", lang }]
+        : words.flatMap(([en, pt]): SpokenPart[] => [{ text: en, lang: "en-US", translation: pt }, { text: pt, lang }])),
     ],
   };
 }
@@ -1070,7 +1075,11 @@ function classOneAudioQuiz(current: Topic, locale: Locale): QuizQuestion[] {
       accepted: direction === "en-pt" ? ptAnswers(word) : enAnswers(word),
     };
   });
-  const combos = guidedCombos(current.id).map((combo): QuizQuestion => ({
+  const extras = passageWords(current.id);
+  const scopedPassage = guidedClassNumber(current.id) >= 4 && guidedClassNumber(current.id) <= 12;
+  const combos = guidedCombos(current.id)
+    .filter((combo) => !scopedPassage || !extras.some(([en]) => containsPassage(combo.en, en)))
+    .map((combo): QuizQuestion => ({
     id: combo.id,
     sourceId: combo.sourceId,
     kind: "translate",
